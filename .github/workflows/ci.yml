@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt pytest
+      - run: for p in 0*/analysis/analysis.py; do (cd "$(dirname "$p")" && python analysis.py > /dev/null); done
+      - run: python tools/make_visuals.py
+      - run: python tools/build_site.py
+      - run: pytest -q
