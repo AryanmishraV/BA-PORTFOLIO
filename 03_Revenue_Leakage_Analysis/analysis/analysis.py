@@ -104,9 +104,9 @@ fig, axes = figure('Only a third of leaked revenue is recovered', 'Executive sum
 cards = [('Total leakage', f'₹{total_lost / 1e7:.2f}Cr', CORAL), ('Recovered', f'₹{total_recovered / 1e7:.2f}Cr', TEAL),
          ('Net loss', f'₹{net_leakage / 1e7:.2f}Cr', AMBER), ('Recovery rate', f'{recovery_rate:.0f}%', BLUE)]
 for ax, (label, value, colour) in zip(axes, cards):
-    ax.add_patch(FancyBboxPatch((0.03, 0.03), 0.94, 0.94, boxstyle='round,pad=0,rounding_size=0.08', fc=colour, ec='none', transform=ax.transAxes))
-    ax.text(0.5, 0.58, value, ha='center', va='center', fontsize=27, fontweight='bold', color='white')
-    ax.text(0.5, 0.25, label, ha='center', fontsize=12, color='white'); ax.axis('off')
+    ax.add_patch(FancyBboxPatch((0.03, 0.03), 0.94, 0.94, boxstyle='round,pad=0,rounding_size=0.08', fc=GRID, ec=colour, lw=2, transform=ax.transAxes))
+    ax.text(0.5, 0.58, value, ha='center', va='center', fontsize=27, fontweight='bold', color=colour)
+    ax.text(0.5, 0.25, label, ha='center', fontsize=12, color=MUTED); ax.axis('off')
 save(fig, VIS, 'kpi_dashboard.png')
 
 t = type_summary.sort_values('Total_Loss')
@@ -115,13 +115,13 @@ ax.barh(t.index, t['Recovered'] / 1e5, 0.62, color=TEAL, label='Recovered')
 bars = ax.barh(t.index, t['Net_Loss'] / 1e5, 0.62, left=t['Recovered'] / 1e5, color=CORAL, label='Still lost')
 ax.bar_label(bars, labels=[f'₹{v / 1e5:.1f}L' for v in t['Total_Loss']], padding=6, fontweight='bold', fontsize=10)
 ax.set_xticks([]); ax.margins(x=0.1); ax.legend(loc='lower right')
-save(fig, VIS, 'leakage_by_type.png')
+save(fig, VIS, 'leakage_by_type.png', rounded=False)
 
 x = pd.to_datetime(monthly.index)
 fig, ax = figure('Losses stay well above recoveries all year', 'Monthly leakage and recovery, ₹ lakhs (FY 2024)', (12, 5.5))
 for col, label, colour in [('Loss', 'Lost', CORAL), ('Recovered', 'Recovered', TEAL)]:
     v = monthly[col] / 1e5
-    ax.plot(x, v, marker='o', lw=2.5, ms=6, mfc='white', mew=2, color=colour, label=label)
+    ax.plot(x, v, marker='o', lw=2.5, ms=6, mfc=BG, mew=2, color=colour, label=label)
     ax.fill_between(x, v, alpha=0.1, color=colour)
     for xi, vi in zip(x, v):
         ax.annotate(f'{vi:.0f}', (xi, vi), xytext=(0, 9), textcoords='offset points', ha='center', fontsize=9, color=colour)
