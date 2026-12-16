@@ -15,7 +15,7 @@ The finance team needed a structured variance report to identify which departmen
 
 ## 📊 Dashboard Preview
 
-![Department Variance](./visuals/dept_variance.png)
+![Department Variance](./visuals/dept_variance.gif)
 
 ---
 

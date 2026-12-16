@@ -124,6 +124,6 @@ fig, ax = figure('June is the peak month, January the lowest', 'Seasonality inde
 bars = ax.bar([months_map[m] for m in seasonality.index], seasonality, 0.66, color=[TEAL if v >= 1 else GREY for v in seasonality])
 ax.bar_label(bars, fmt='%.2f', padding=4, fontsize=10, fontweight='bold', bbox=dict(fc=BG, ec='none', pad=1))
 ax.axhline(1, ls='--', lw=1.2, color=NAVY); ax.set_yticks([]); ax.set_ylim(0, 1.3); ax.tick_params(axis='x', colors=NAVY)
-save(fig, VIS, 'seasonality_index.png')
+save(fig, VIS, 'seasonality_index.png', reveal='up')
 
 print('✅ Charts saved to /visuals/ folder')

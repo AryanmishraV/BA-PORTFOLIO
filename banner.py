@@ -28,4 +28,4 @@ for ax, (name, value, label, colour) in zip(axes, cards):
     ax.text(0.14, 0.36, value, fontsize=25, fontweight='bold', color=colour)
     ax.text(0.14, 0.17, label, fontsize=10.5, color=MUTED)
     ax.axis('off')
-save(fig, ROOT, 'banner.png', rounded=False)
+save(fig, ROOT, 'banner.png', rounded=False, reveal='fade')

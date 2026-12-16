@@ -1,6 +1,6 @@
 # 📊 Business Analyst Portfolio — Finance & Sales Reporting
 
-![Portfolio summary](./banner.png)
+![Portfolio summary](./banner.gif)
 
 **Author:** Saswat Mishra &nbsp;|&nbsp; **GitHub:** [github.com/AryanmishraV](https://github.com/AryanmishraV) &nbsp;|&nbsp; **Target:** Business Analyst · Reporting Analyst · Data Analyst
 

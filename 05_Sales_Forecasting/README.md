@@ -17,11 +17,11 @@ The sales planning team needed a data-driven method to understand 3-year revenue
 
 **Revenue Trend + 6-Month Forecast**
 
-![Forecast Chart](./visuals/forecast_chart.png)
+![Forecast Chart](./visuals/forecast_chart.gif)
 
 **Monthly Seasonality Index**
 
-![Seasonality Index](./visuals/seasonality_index.png)
+![Seasonality Index](./visuals/seasonality_index.gif)
 
 ---
 

@@ -15,7 +15,7 @@ Regional sales leadership needed visibility into which territories were hitting 
 
 ## 📊 Dashboard Preview
 
-![Regional Performance](./visuals/regional_performance.png)
+![Regional Performance](./visuals/regional_performance.gif)
 
 ---
 

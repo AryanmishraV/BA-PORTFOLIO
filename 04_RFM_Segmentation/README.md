@@ -15,7 +15,7 @@ The CRM team needed a data-driven customer segmentation to prioritise retention 
 
 ## 📊 Dashboard Preview
 
-![RFM Segmentation](./visuals/rfm_segmentation.png)
+![RFM Segmentation](./visuals/rfm_segmentation.gif)
 
 ---
 

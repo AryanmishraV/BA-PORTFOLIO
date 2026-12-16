@@ -1,5 +1,6 @@
 """Shared chart styling for all portfolio projects."""
 import matplotlib
+from PIL import Image
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
@@ -42,8 +43,42 @@ def round_bars(fig):
             bar.set_visible(False)
 
 
-def save(fig, folder, name, rounded=True):
+def animate(fig, png, reveal, width=1200, frames=24):
+    """Write a GIF next to the PNG. The plot areas wipe in ('right' or 'up') or fade in ('fade')."""
+    final = Image.open(png).convert('RGB')
+    final = final.resize((width, round(final.height * width / final.width)), Image.LANCZOS)
+    fig.canvas.draw()
+    scale = width / fig.bbox.width
+    boxes = []
+    for ax in fig.axes:
+        e = ax.get_window_extent()
+        boxes.append((int(e.x0 * scale), int((fig.bbox.height - e.y1) * scale),
+                      int(e.x1 * scale) + 1, int((fig.bbox.height - e.y0) * scale) + 1))
+    palette = final.quantize(255)
+    images = []
+    for i in range(frames + 1):
+        t = 1 - (1 - i / frames) ** 3  # fast start, gentle finish
+        frame = final.copy()
+        for x0, y0, x1, y1 in boxes:
+            if reveal == 'fade':
+                area = final.crop((x0, y0, x1, y1))
+                frame.paste(Image.blend(Image.new('RGB', area.size, BG), area, t), (x0, y0))
+            elif i < frames:
+                if reveal == 'up':
+                    hidden = (x0, y0, x1, y1 - int((y1 - y0) * t))
+                else:
+                    hidden = (x0 + int((x1 - x0) * t), y0, x1, y1)
+                if hidden[2] > hidden[0] and hidden[3] > hidden[1]:
+                    frame.paste(BG, hidden)
+        images.append(frame.quantize(palette=palette, dither=Image.Dither.NONE))
+    images[0].save(png[:-4] + '.gif', save_all=True, append_images=images[1:],
+                   duration=[50] * frames + [6000], loop=0, optimize=True)
+
+
+def save(fig, folder, name, rounded=True, reveal='right'):
     if rounded:
         round_bars(fig)
-    fig.savefig(f'{folder}/{name}')
+    path = f'{folder}/{name}'
+    fig.savefig(path)
+    animate(fig, path, reveal)
     plt.close(fig)

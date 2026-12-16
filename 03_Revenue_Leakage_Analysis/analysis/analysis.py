@@ -107,7 +107,7 @@ for ax, (label, value, colour) in zip(axes, cards):
     ax.add_patch(FancyBboxPatch((0.03, 0.03), 0.94, 0.94, boxstyle='round,pad=0,rounding_size=0.08', fc=GRID, ec=colour, lw=2, transform=ax.transAxes))
     ax.text(0.5, 0.58, value, ha='center', va='center', fontsize=27, fontweight='bold', color=colour)
     ax.text(0.5, 0.25, label, ha='center', fontsize=12, color=MUTED); ax.axis('off')
-save(fig, VIS, 'kpi_dashboard.png')
+save(fig, VIS, 'kpi_dashboard.png', rounded=False, reveal='fade')
 
 t = type_summary.sort_values('Total_Loss')
 fig, ax = figure('Unauthorized discounts are the biggest leak', 'Amount lost by cause, split into recovered and still lost (FY 2024)')
