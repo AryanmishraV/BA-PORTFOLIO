@@ -32,17 +32,17 @@ The revenue assurance team needed to quantify leakage across 7 categories, asses
 
 ## 📈 Key Insights
 
-- **Total Leakage:** ~₹2.2Cr identified in FY2024
-- **Recovery Rate:** 41% — largest gap in "Duplicate Invoice" category
-- **Top Root Cause:** Unauthorized Discounts (25% of all incidents)
-- **Best Detection:** Audit team recovers 2× more than System Flags
+- **Total Leakage:** ₹2.25Cr identified in FY2024
+- **Recovery Rate:** 34% overall; Billing Delay is lowest (30%)
+- **Top Root Cause:** Unauthorized Discounts (25% of incidents, ₹55.7L lost)
+- **Detection:** recovery is similar across methods (31% to 38%); Customer Complaint is highest
 
 ## 💡 Recommendations
 
-- Prioritise "Duplicate Invoice" category — lowest recovery rate, highest addressable gap
-- Automate System Flag escalations to match Audit team recovery efficiency
-- Implement ₹50K+ incident alerts for immediate response
-- Quarterly leakage review cadence with department heads
+- Tighten discount authorisation, the largest source of loss
+- Follow up Billing Delay cases sooner, given the low recovery
+- Alert on incidents above ₹50K (61 in FY2024)
+- Hold a quarterly leakage review with department heads
 
 ---
 

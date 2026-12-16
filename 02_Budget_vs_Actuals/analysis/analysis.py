@@ -78,3 +78,18 @@ monthly.to_csv(os.path.join(BASE, '../report/monthly_variance.csv'))
 high_risk.to_csv(os.path.join(BASE, '../report/high_risk_flags.csv'), index=False)
 print(f"\n✅ Reports exported to /report/ folder")
 print("=" * 60)
+
+# ── Charts ────────────────────────────────────────────────────────────────────
+import sys
+sys.path.insert(0, os.path.join(BASE, '../..'))
+from chart_style import *
+VIS = os.path.join(BASE, '../visuals')
+
+s = dept_summary.sort_values('Variance_Pct')
+fig, ax = figure('Marketing has the largest overspend', f'Net variance +₹{total_variance / 1e5:.1f}L ({total_variance / total_budget:+.1%}) against budget')
+bars = ax.barh(s.index, s['Variance_Pct'], 0.62, color=[CORAL if v > 0 else TEAL for v in s['Variance_Pct']])
+ax.bar_label(bars, labels=[f'{p:+.1f}%  ({"+" if v > 0 else "−"}₹{abs(v) / 1e5:.1f}L)' for p, v in zip(s['Variance_Pct'], s['Variance'])], padding=6, fontsize=10)
+ax.axvline(0, color=NAVY, lw=1); ax.set_xticks([]); ax.set_xlim(-4, 8)
+save(fig, VIS, 'dept_variance.png')
+
+print('✅ Charts saved to /visuals/ folder')

@@ -27,16 +27,17 @@ The sales planning team needed a data-driven method to understand 3-year revenue
 
 ## 📈 Key Insights
 
-- **3-Year CAGR:** ~18% revenue growth trend
-- **Peak Season:** September–October (Seasonality Index: 1.12)
-- **Trough:** February (Seasonality Index: 0.87)
-- **6-Month Forecast:** ₹9.4Cr (seasonal-adjusted), slope ₹6,200/month
+- **Growth:** revenue grew about 6% a year (2022–2024)
+- **Peak:** June (Seasonality Index: 1.18)
+- **Trough:** January (0.85), followed by November (0.87)
+- **6-Month Forecast:** ₹86.7L for Jan–Jun 2025 (seasonally adjusted); trend slope ₹5,459/month
+- **Fit:** the linear trend alone explains little of the variation (R² = 0.13)
 
 ## 💡 Recommendations
 
-- Increase inventory and staffing pre-September to capture peak demand
-- Run promotions in February to offset seasonal trough
-- Use forecast as baseline input to annual budget process
+- Build inventory and staffing before the April–August high season
+- Plan promotions for November–February
+- Treat the forecast as a planning baseline, not a precise target
 
 ---
 

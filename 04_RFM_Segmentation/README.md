@@ -21,15 +21,15 @@ The CRM team needed a data-driven customer segmentation to prioritise retention 
 
 ## 📈 Key Insights
 
-- Champions (top RFM) represent ~15% of customers but drive disproportionate revenue
-- At-Risk segment: 200+ customers with high historical spend but increasing recency gap
-- New Customers with high monetary value flagged for early loyalty programme onboarding
+- Champions are 7% of customers and 15% of revenue
+- At Risk - High Value: 142 customers and 23% of revenue, with no purchase for 238 days on average
+- Needs Attention is large too: 199 customers and 23% of revenue
 
 ## 💡 Recommendations
 
-- Champions: exclusive retention programme — prevent churn at all cost
-- At-Risk: reactivation campaign within 30 days
-- Hibernating: low-cost email reactivation to test responsiveness before write-off
+- Reactivate At Risk - High Value customers first, within 30 days
+- Retain Champions with a dedicated programme
+- Test low-cost email reactivation on Needs Attention and Hibernating customers
 
 ---
 

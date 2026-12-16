@@ -99,3 +99,31 @@ df[['month', 'revenue', 'MA_3M', 'MA_6M', 'MA_12M']].to_csv(
     os.path.join(BASE, '../report/trend_analysis.csv'), index=False)
 print(f"\n✅ Reports exported to /report/ folder")
 print("=" * 60)
+
+# ── Charts ────────────────────────────────────────────────────────────────────
+import sys
+sys.path.insert(0, os.path.join(BASE, '../..'))
+from chart_style import *
+VIS = os.path.join(BASE, '../visuals')
+
+fit = slope * df['t'] + intercept
+r2 = 1 - ((df['revenue'] - fit) ** 2).sum() / ((df['revenue'] - df['revenue'].mean()) ** 2).sum()
+future = pd.to_datetime(forecast_df['Month'])
+join = lambda s, first: np.r_[first, s / 1e5]
+fx = [df['month'].iloc[-1], *future]; last = df['revenue'].iloc[-1] / 1e5
+fig, ax = figure('Revenue is growing slowly, with a strong mid-year peak', 'Monthly revenue 2022–2024 and 6-month forecast, ₹ lakhs', (13, 6))
+ax.fill_between(df['month'], df['revenue'] / 1e5, alpha=0.08, color=BLUE)
+ax.plot(df['month'], df['revenue'] / 1e5, lw=2.5, color=BLUE, label='Actual')
+ax.plot(df['month'], fit / 1e5, '--', lw=1.3, color=MUTED, label=f'Linear trend (R² = {r2:.2f})')
+ax.fill_between(fx, join(forecast_df['Lower_Bound'], last), join(forecast_df['Upper_Bound'], last), alpha=0.18, color=TEAL, lw=0, label='±7% band (heuristic)')
+ax.plot(fx, join(forecast_df['Seasonal_Adj_Forecast'], last), marker='o', lw=2.5, color=TEAL, label='Forecast (seasonally adjusted)')
+ax.set_ylim(0, 21); ax.grid(axis='y'); ax.tick_params(axis='x', colors=NAVY); ax.legend(loc='lower center', ncols=4)
+save(fig, VIS, 'forecast_chart.png')
+
+fig, ax = figure('June is the peak month, January the lowest', 'Seasonality index (1.00 = average month)', (12, 5.5))
+bars = ax.bar([months_map[m] for m in seasonality.index], seasonality, 0.66, color=[TEAL if v >= 1 else GREY for v in seasonality])
+ax.bar_label(bars, fmt='%.2f', padding=4, fontsize=10, fontweight='bold', bbox=dict(fc='white', ec='none', pad=1))
+ax.axhline(1, ls='--', lw=1.2, color=NAVY); ax.set_yticks([]); ax.set_ylim(0, 1.3); ax.tick_params(axis='x', colors=NAVY)
+save(fig, VIS, 'seasonality_index.png')
+
+print('✅ Charts saved to /visuals/ folder')

@@ -21,15 +21,16 @@ The finance team needed a structured variance report to identify which departmen
 
 ## 📈 Key Insights
 
-- 3 of 8 departments flagged as high-risk (>10% overspend)
-- Logistics and Marketing show largest absolute overspend
-- Q4 overspend pattern linked to unplanned escalation costs
+- Net overspend of ₹28.8L (2.5% over budget); 6 of 7 departments are over, Finance is 1.4% under
+- Marketing has the largest overspend (₹9.5L, 5.7%); no department exceeds 10%
+- Travel accounts for ₹13.0L, about 45% of the net overspend
+- 86 of 420 line items are more than 20% over budget, so department totals hide large individual overruns
 
 ## 💡 Recommendations
 
-- Implement monthly spend alerts at 80% budget utilization
-- Require pre-approval for spend exceeding 5% variance threshold
-- Logistics budget to be revised upward with seasonal adjustment
+- Start cost control with Travel and Marketing
+- Review line items more than 20% over budget every month
+- Alert at line-item level, not only on department totals
 
 ---
 
