@@ -15,6 +15,10 @@ The sales planning team needed a data-driven method to understand 3-year revenue
 
 ## 📊 Dashboard Preview
 
+**Revenue in 3D**
+
+![3D revenue view](./visuals/revenue_skyline_3d.gif)
+
 **Revenue Trend + 6-Month Forecast**
 
 ![Forecast Chart](./visuals/forecast_chart.gif)
@@ -59,6 +63,7 @@ The sales planning team needed a data-driven method to understand 3-year revenue
 ```bash
 pip install -r ../../requirements.txt
 python analysis/analysis.py
+python analysis/skyline_3d.py
 ```
 
 ---
