@@ -17,26 +17,27 @@ The sales planning team needed a data-driven method to understand 3-year revenue
 
 **Revenue Trend + 6-Month Forecast**
 
-![Forecast Chart](./visuals/forecast_chart.png)
+![Forecast Chart](./visuals/forecast_chart.gif)
 
 **Monthly Seasonality Index**
 
-![Seasonality Index](./visuals/seasonality_index.png)
+![Seasonality Index](./visuals/seasonality_index.gif)
 
 ---
 
 ## 📈 Key Insights
 
-- **3-Year CAGR:** ~18% revenue growth trend
-- **Peak Season:** September–October (Seasonality Index: 1.12)
-- **Trough:** February (Seasonality Index: 0.87)
-- **6-Month Forecast:** ₹9.4Cr (seasonal-adjusted), slope ₹6,200/month
+- Revenue grew **6.2%** in 2023 and **5.9%** in 2024, a **6.0%** annual rate. Yearly totals: ₹1.48Cr, ₹1.57Cr, ₹1.66Cr.
+- **Peak:** Jun (seasonality index 1.176). **Trough:** Jan (0.850).
+- **6-month forecast (Jan–Jun 2025):** ₹86.7L, from a linear trend of +₹5,459 per month, multiplied by each month's seasonal index.
+- **Fit:** the linear trend alone explains little of the variation (R² = 0.13), so seasonality carries the forecast.
+- The ±7% forecast band is a fixed rule of thumb, not a statistical prediction interval.
 
 ## 💡 Recommendations
 
-- Increase inventory and staffing pre-September to capture peak demand
-- Run promotions in February to offset seasonal trough
-- Use forecast as baseline input to annual budget process
+- Build inventory and staffing ahead of the April–August high season (May–July is the peak).
+- Plan promotions for the low season (November to February).
+- Treat the forecast as a planning baseline, not a precise target, and back-test it before using it in budgets.
 
 ---
 
@@ -45,7 +46,7 @@ The sales planning team needed a data-driven method to understand 3-year revenue
 ```
 05_Sales_Forecasting/
 ├── data/monthly_revenue.csv       # 36 months (2022–2024)
-├── sql/queries.sql                # 10 queries: YoY, seasonality, moving avg
+├── sql/queries.sql                # SQL queries: YoY, seasonality, moving avg
 ├── analysis/analysis.py           # Trend + seasonal forecast (Python)
 ├── visuals/                       # Forecast chart + seasonality index
 └── report/
@@ -77,4 +78,4 @@ python analysis/analysis.py
 
 ---
 
-*Dataset generated for educational and portfolio purposes.*
+*Dataset is synthetic, generated for practice. Numbers in this README come from `tools/metrics.py`.*

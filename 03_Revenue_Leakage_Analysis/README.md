@@ -18,31 +18,31 @@ The revenue assurance team needed to quantify leakage across 7 categories, asses
 
 **KPI Summary**
 
-![KPI Dashboard](./visuals/kpi_dashboard.png)
+![KPI Dashboard](./visuals/kpi_dashboard.gif)
 
 **Root Cause Breakdown**
 
-![Leakage by Type](./visuals/leakage_by_type.png)
+![Leakage by Type](./visuals/leakage_by_type.gif)
 
 **Monthly Trend**
 
-![Monthly Trend](./visuals/monthly_trend.png)
+![Monthly Trend](./visuals/monthly_trend.gif)
 
 ---
 
 ## 📈 Key Insights
 
-- **Total Leakage:** ~₹2.2Cr identified in FY2024
-- **Recovery Rate:** 41% — largest gap in "Duplicate Invoice" category
-- **Top Root Cause:** Unauthorized Discounts (25% of all incidents)
-- **Best Detection:** Audit team recovers 2× more than System Flags
+- **Total leakage:** ₹2.25Cr across 1,500 incidents in FY2024. **₹75.8L** was recovered, leaving **₹1.49Cr** net.
+- **Recovery rate: 33.7%.** The lowest is Billing Delay (29.8%) and the highest is Missed Renewal (39.6%).
+- **Top root cause:** Unauthorized Discount, at 24.7% of the value lost. It is also the largest unrecovered amount (₹36.8L).
+- **Detection method:** recovery is best when the leak is found through a Customer Complaint (38.1%) and weakest through Manager Review (31.2%). Audit (32.1%) and System Flag (33.5%) are within 1.5pp of each other.
 
 ## 💡 Recommendations
 
-- Prioritise "Duplicate Invoice" category — lowest recovery rate, highest addressable gap
-- Automate System Flag escalations to match Audit team recovery efficiency
-- Implement ₹50K+ incident alerts for immediate response
-- Quarterly leakage review cadence with department heads
+- Start with Unauthorized Discount: biggest value and the biggest unrecovered amount.
+- Fix Billing Delay recovery, the weakest by rate.
+- Find out why complaint-detected leaks recover better, then copy that process to the other channels.
+- Add alerts for single incidents above ₹50K.
 
 ---
 
@@ -51,7 +51,7 @@ The revenue assurance team needed to quantify leakage across 7 categories, asses
 ```
 03_Revenue_Leakage_Analysis/
 ├── data/leakage_data.csv          # 1,500 transactions across FY2024
-├── sql/queries.sql                # 10 queries: CTEs, window functions, running SUM
+├── sql/queries.sql                # SQL queries: CTEs, window functions, running SUM
 ├── analysis/analysis.py           # Root cause + recovery analysis (Pandas)
 ├── visuals/                       # KPI dashboard, type breakdown, monthly trend
 └── report/
@@ -102,4 +102,4 @@ python analysis/analysis.py
 
 ---
 
-*Dataset generated for educational and portfolio purposes.*
+*Dataset is synthetic, generated for practice. Numbers in this README come from `tools/metrics.py`.*

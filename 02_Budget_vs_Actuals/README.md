@@ -15,21 +15,25 @@ The finance team needed a structured variance report to identify which departmen
 
 ## 📊 Dashboard Preview
 
-![Department Variance](./visuals/dept_variance.png)
+![Department Variance](./visuals/dept_variance.gif)
 
 ---
 
 ## 📈 Key Insights
 
-- 3 of 8 departments flagged as high-risk (>10% overspend)
-- Logistics and Marketing show largest absolute overspend
-- Q4 overspend pattern linked to unplanned escalation costs
+- Spend ran **+2.5%** over budget overall (₹11.63Cr actual against ₹11.34Cr budget).
+- **6 of 7 departments** overspent. Marketing is worst at **+5.7%**; Finance is the only department under budget (-1.4%).
+- At line level, **147 of 420 budget lines (35%)** ran more than 10% over, even though department totals look mild. Departments hide the overruns.
+- Q1 was the worst quarter (+3.7%) and Q4 the best (+1.2%). There is no Q4 overspend pattern in this data.
+- Travel accounts for ₹13.0L, about 45% of the net overspend of ₹28.8L.
+- **86 lines** are more than 20% over budget.
 
 ## 💡 Recommendations
 
-- Implement monthly spend alerts at 80% budget utilization
-- Require pre-approval for spend exceeding 5% variance threshold
-- Logistics budget to be revised upward with seasonal adjustment
+- Report variance by budget line, not only by department, since 35% of lines breach 10%.
+- Review lines more than 20% over budget every month.
+- Add a pre-approval step for lines trending past 10% over.
+- Review Travel and Marketing budgets first.
 
 ---
 
@@ -38,7 +42,7 @@ The finance team needed a structured variance report to identify which departmen
 ```
 02_Budget_vs_Actuals/
 ├── data/budget_actuals.csv     # 420 records
-├── sql/queries.sql             # 10 queries: variance, risk flags, cumulative
+├── sql/queries.sql             # SQL queries: variance, risk flags, cumulative
 ├── analysis/analysis.py        # Python variance analysis
 ├── visuals/                    # Department variance chart
 └── report/
@@ -56,4 +60,4 @@ python analysis/analysis.py
 
 ---
 
-*Dataset generated for educational and portfolio purposes.*
+*Dataset is synthetic, generated for practice. Numbers in this README come from `tools/metrics.py`.*
