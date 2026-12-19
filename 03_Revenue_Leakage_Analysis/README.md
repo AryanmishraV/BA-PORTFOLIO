@@ -18,15 +18,15 @@ The revenue assurance team needed to quantify leakage across 7 categories, asses
 
 **KPI Summary**
 
-![KPI Dashboard](./visuals/kpi_dashboard.png)
+![KPI Dashboard](./visuals/kpi_dashboard.gif)
 
 **Root Cause Breakdown**
 
-![Leakage by Type](./visuals/leakage_by_type.png)
+![Leakage by Type](./visuals/leakage_by_type.gif)
 
 **Monthly Trend**
 
-![Monthly Trend](./visuals/monthly_trend.png)
+![Monthly Trend](./visuals/monthly_trend.gif)
 
 ---
 

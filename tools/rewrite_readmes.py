@@ -28,11 +28,13 @@ BLOCKS = {
 - **{b['over_budget_departments']} of {b['departments']} departments** overspent. {b['worst_department']} is worst at **{b['worst_department_pct']:+.1f}%**; Finance is the only department under budget ({b['dept_variance_pct']['Finance']:+.1f}%).
 - At line level, **{b['high_risk_lines']} of {b['lines']} budget lines ({b['high_risk_line_share']:.0f}%)** ran more than 10% over, even though department totals look mild. Departments hide the overruns.
 - Q1 was the worst quarter ({b['quarter_variance_pct'][1]:+.1f}%) and Q4 the best ({b['quarter_variance_pct'][4]:+.1f}%). There is no Q4 overspend pattern in this data.
-- {b['worst_category']} is the category with the largest absolute overspend.
+- {b['worst_category']} accounts for {cr(b['worst_category_amount'])}, about {b['worst_category_share_of_net']:.0f}% of the net overspend of {cr(b['net_overspend'])}.
+- **{b['lines_over_20']} lines** are more than 20% over budget.
 
 ## 💡 Recommendations
 
 - Report variance by budget line, not only by department, since 35% of lines breach 10%.
+- Review lines more than 20% over budget every month.
 - Add a pre-approval step for lines trending past 10% over.
 - Review {b['worst_category']} and Marketing budgets first.
 """,
@@ -53,7 +55,7 @@ BLOCKS = {
 "04_RFM_Segmentation": f"""## 📈 Key Insights
 
 - Champions are **{q['champions_customer_share']:.1f}%** of customers but **{q['champions_revenue_share']:.1f}%** of revenue, about twice their share.
-- **{q['at_risk_customers']} high-value customers are at risk** (At Risk - High Value and Cannot Lose Them). They hold **{cr(q['at_risk_revenue'])}**, or **{q['at_risk_revenue_share']:.1f}%** of revenue.
+- **{q['at_risk_customers']} high-value customers are at risk** (At Risk - High Value and Cannot Lose Them). They hold **{cr(q['at_risk_revenue'])}**, or **{q['at_risk_revenue_share']:.1f}%** of revenue. The high-value at-risk group has gone **{q['high_value_at_risk_recency_days']:.0f} days** without a purchase on average.
 - {q['segments']['Needs Attention']['customers']} more customers sit in Needs Attention, with {q['segments']['Needs Attention']['rev_share']:.1f}% of revenue.
 - Only {q['segments']['New Customers']['customers']} customers qualify as New Customers, so the new-customer segment is too small to act on.
 
@@ -68,13 +70,14 @@ BLOCKS = {
 - Revenue grew **{f['yoy_2023']:.1f}%** in 2023 and **{f['yoy_2024']:.1f}%** in 2024, a **{f['cagr_2022_2024']:.1f}%** annual rate. Yearly totals: {cr(f['yearly_revenue'][2022])}, {cr(f['yearly_revenue'][2023])}, {cr(f['yearly_revenue'][2024])}.
 - **Peak:** {f['peak_month']} (seasonality index {f['peak_index']:.3f}). **Trough:** {f['trough_month']} ({f['trough_index']:.3f}).
 - **6-month forecast (Jan–Jun 2025):** {cr(f['forecast_6m'])}, from a linear trend of +₹{f['slope_per_month']:,.0f} per month, multiplied by each month's seasonal index.
+- **Fit:** the linear trend alone explains little of the variation (R² = {f['trend_r2']:.2f}), so seasonality carries the forecast.
 - The ±7% forecast band is a fixed rule of thumb, not a statistical prediction interval.
 
 ## 💡 Recommendations
 
-- Build inventory and staffing ahead of the May–July peak.
+- Build inventory and staffing ahead of the April–August high season (May–July is the peak).
 - Plan promotions for the low season (November to February).
-- Use the forecast as a baseline only, and back-test it before using it in budgets.
+- Treat the forecast as a planning baseline, not a precise target, and back-test it before using it in budgets.
 """,
 }
 

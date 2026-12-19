@@ -17,11 +17,11 @@ The sales planning team needed a data-driven method to understand 3-year revenue
 
 **Revenue Trend + 6-Month Forecast**
 
-![Forecast Chart](./visuals/forecast_chart.png)
+![Forecast Chart](./visuals/forecast_chart.gif)
 
 **Monthly Seasonality Index**
 
-![Seasonality Index](./visuals/seasonality_index.png)
+![Seasonality Index](./visuals/seasonality_index.gif)
 
 ---
 
@@ -30,13 +30,14 @@ The sales planning team needed a data-driven method to understand 3-year revenue
 - Revenue grew **6.2%** in 2023 and **5.9%** in 2024, a **6.0%** annual rate. Yearly totals: ₹1.48Cr, ₹1.57Cr, ₹1.66Cr.
 - **Peak:** Jun (seasonality index 1.176). **Trough:** Jan (0.850).
 - **6-month forecast (Jan–Jun 2025):** ₹86.7L, from a linear trend of +₹5,459 per month, multiplied by each month's seasonal index.
+- **Fit:** the linear trend alone explains little of the variation (R² = 0.13), so seasonality carries the forecast.
 - The ±7% forecast band is a fixed rule of thumb, not a statistical prediction interval.
 
 ## 💡 Recommendations
 
-- Build inventory and staffing ahead of the May–July peak.
+- Build inventory and staffing ahead of the April–August high season (May–July is the peak).
 - Plan promotions for the low season (November to February).
-- Use the forecast as a baseline only, and back-test it before using it in budgets.
+- Treat the forecast as a planning baseline, not a precise target, and back-test it before using it in budgets.
 
 ---
 

@@ -15,7 +15,7 @@ The finance team needed a structured variance report to identify which departmen
 
 ## 📊 Dashboard Preview
 
-![Department Variance](./visuals/dept_variance.png)
+![Department Variance](./visuals/dept_variance.gif)
 
 ---
 
@@ -25,11 +25,13 @@ The finance team needed a structured variance report to identify which departmen
 - **6 of 7 departments** overspent. Marketing is worst at **+5.7%**; Finance is the only department under budget (-1.4%).
 - At line level, **147 of 420 budget lines (35%)** ran more than 10% over, even though department totals look mild. Departments hide the overruns.
 - Q1 was the worst quarter (+3.7%) and Q4 the best (+1.2%). There is no Q4 overspend pattern in this data.
-- Travel is the category with the largest absolute overspend.
+- Travel accounts for ₹13.0L, about 45% of the net overspend of ₹28.8L.
+- **86 lines** are more than 20% over budget.
 
 ## 💡 Recommendations
 
 - Report variance by budget line, not only by department, since 35% of lines breach 10%.
+- Review lines more than 20% over budget every month.
 - Add a pre-approval step for lines trending past 10% over.
 - Review Travel and Marketing budgets first.
 

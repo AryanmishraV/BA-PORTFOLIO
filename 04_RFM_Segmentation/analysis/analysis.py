@@ -103,3 +103,26 @@ at_risk[['customer_id', 'region', 'recency_days', 'frequency', 'monetary_value',
     os.path.join(BASE, '../report/at_risk_customers.csv'), index=False)
 print(f"\n✅ Reports exported to /report/ folder")
 print("=" * 60)
+
+# ── Charts ────────────────────────────────────────────────────────────────────
+import sys
+sys.path.insert(0, os.path.join(BASE, '../..'))
+from chart_style import *
+VIS = os.path.join(BASE, '../visuals')
+
+s = seg_summary.sort_values('Total_Revenue')
+key = {'At Risk - High Value': CORAL, 'Champions': TEAL, 'Needs Attention': AMBER}
+fig, (a, b) = figure('23% of revenue sits with at-risk high-value customers', 'RFM segments: share of revenue, and how recently customers bought', (14, 6.5), cols=2, width_ratios=[1, 1.25])
+bars = a.barh(s.index, s['Revenue_Share'], 0.64, color=[key.get(i, GREY) for i in s.index])
+a.bar_label(bars, labels=[f'{p:.1f}%  ·  {c} customers' for p, c in zip(s['Revenue_Share'], s['Customers'])], padding=5, fontsize=9.5)
+a.set_xticks([]); a.set_xlim(0, 40)
+other = df[~df['Segment'].isin(key)]
+b.scatter(other['recency_days'], other['monetary_value'] / 1e3, s=18, color=GREY, alpha=0.55, lw=0, label='Other segments')
+for name, colour in key.items():
+    d = df[df['Segment'] == name]
+    b.scatter(d['recency_days'], d['monetary_value'] / 1e3, s=24, color=colour, alpha=0.85, lw=0, label=name)
+b.set_xlabel('Days since last purchase'); b.set_ylabel('Customer value (₹ thousands)'); b.grid(); b.tick_params(axis='y', colors=MUTED)
+b.legend(loc='upper center', ncols=2, fontsize=9.5); b.set_ylim(0, 185)
+save(fig, VIS, 'rfm_segmentation.png')
+
+print('✅ Charts saved to /visuals/ folder')

@@ -59,7 +59,10 @@ def budget_vs_actuals() -> dict:
         "high_risk_lines": int((d.line_var_pct > 10).sum()), "lines": int(len(d)),
         "high_risk_line_share": float((d.line_var_pct > 10).mean() * 100),
         "quarter_variance_pct": {int(k): round(float(v), 2) for k, v in q.items()},
-        "worst_category": cat.idxmax(),
+        "worst_category": cat.idxmax(), "worst_category_amount": float(cat.max()),
+        "worst_category_share_of_net": float(cat.max() / (d.actual.sum() - d.budget.sum()) * 100),
+        "net_overspend": float(d.actual.sum() - d.budget.sum()),
+        "lines_over_20": int((d.line_var_pct > 20).sum()),
         "dept_variance_pct": {k: round(float(v), 2) for k, v in dept.variance_pct.items()},
     }
 
@@ -101,6 +104,7 @@ def rfm() -> dict:
                          "rev_share": round(float(r.rev_share), 1)} for k, r in seg.iterrows()},
         "champions_customer_share": float(seg.loc["Champions", "cust_share"]),
         "champions_revenue_share": float(seg.loc["Champions", "rev_share"]),
+        "high_value_at_risk_recency_days": float(s[s.Segment == "At Risk - High Value"].recency_days.mean()),
         "at_risk_customers": int(len(risk)), "at_risk_revenue": float(risk.monetary_value.sum()),
         "at_risk_revenue_share": float(risk.monetary_value.sum() / s.monetary_value.sum() * 100),
     }
@@ -123,6 +127,7 @@ def forecasting() -> dict:
         "trough_month": names[int(season.idxmin()) - 1], "trough_index": float(season.min()),
         "seasonality": {names[int(k) - 1]: round(float(v), 3) for k, v in season.items()},
         "slope_per_month": float(slope),
+        "trend_r2": float(np.corrcoef(np.arange(len(d)), d.revenue)[0, 1] ** 2),
         "forecast_6m": float(f.Seasonal_Adj_Forecast.sum()),
         "forecast_months": f.Month.tolist(),
         "forecast_values": [float(x) for x in f.Seasonal_Adj_Forecast],

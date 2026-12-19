@@ -88,3 +88,24 @@ region_summary.to_csv(os.path.join(BASE, '../report/regional_summary.csv'))
 monthly.to_csv(os.path.join(BASE, '../report/monthly_trend.csv'), index=False)
 print(f"\n✅ Reports exported to /report/ folder")
 print("=" * 60)
+
+# ── Charts ────────────────────────────────────────────────────────────────────
+import sys
+sys.path.insert(0, os.path.join(BASE, '../..'))
+from chart_style import *
+VIS = os.path.join(BASE, '../visuals')
+
+r = region_summary.sort_values('Attainment_Pct')
+y = np.arange(len(r))
+fig, (a, b) = figure('Every region beat its target', f'Overall attainment {attainment_pct:.0f}%; West leads, North trails', (13, 6), cols=2)
+for off, col, colour, label in [(-0.2, 'Target', GREY, 'Target'), (0.2, 'Revenue', BLUE, 'Actual')]:
+    bars = a.barh(y - off, r[col] / 1e7, 0.38, color=colour, label=label)
+    a.bar_label(bars, fmt='₹%.1fCr', padding=4, fontsize=9, color=MUTED)
+a.set_yticks(y, r.index); a.set_xticks([]); a.margins(x=0.16); a.legend(loc='lower center', bbox_to_anchor=(0.5, -0.09), ncols=2)
+bars = b.barh(y, r['Attainment_Pct'], 0.6, color=TEAL)
+b.bar_label(bars, fmt='%.0f%%', padding=5, fontweight='bold')
+b.axvline(100, ls='--', lw=1.5, color=NAVY); b.text(100, len(r) - 0.45, '100% target', ha='center', fontsize=9, color=MUTED)
+b.set_yticks(y, r.index); b.set_xticks([]); b.margins(x=0.1)
+save(fig, VIS, 'regional_performance.png')
+
+print('✅ Charts saved to /visuals/ folder')
